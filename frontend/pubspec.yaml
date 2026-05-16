@@ -8,36 +8,35 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-    # pubspec.yaml
-  google_maps_flutter: ^2.5.0        # Google Maps
-  geolocator: ^10.1.0               # Localisation GPS
-  geocoding: ^2.1.1                 # Convertir coordonnées en adresse
-  permission_handler: ^11.0.1       # Gérer les permissions
 
-  font_awesome_flutter: ^10.7.0
-   # AJOUTER CES 2 PACKAGES POUR LA MÉTÉO
+  # Google Maps et géolocalisation
+  google_maps_flutter: ^2.5.0
   geolocator: ^10.1.0
   geocoding: ^2.1.1
-  
-  # HTTP et API
+  permission_handler: ^11.0.1
+
+  # UI
+  font_awesome_flutter: ^10.7.0
+
+  # API HTTP
   http: ^1.1.0
-  
+
   # Stockage local
   shared_preferences: ^2.2.2
-  
+
   # Notifications
   fluttertoast: ^9.0.0
-  
+
   # Sécurité
   flutter_secure_storage: ^9.0.0
-  
-  # Formatage
+
+  # Formatage date/heure
   intl: ^0.18.1
-  
-  # Gestion d'état
+
+  # Gestion d’état
   provider: ^6.1.1
-  
-  # Variables d'environnement (pour le token IPinfo)
+
+  # Variables d'environnement
   flutter_dotenv: ^5.1.0
 
 dev_dependencies:
@@ -45,14 +44,19 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^2.0.0
 
+# Ajoutez ces deux lignes
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.0
+
 flutter:
   uses-material-design: true
-  
+
   assets:
+    - .env
     - assets/images/tomate.jpg
     - assets/images/poivron.jpg
     - assets/images/mil.jpg
     - assets/images/arachide.jpeg
     - assets/images/serre.jpg
     - assets/images/plein_air.jpeg
-    - .env
+    

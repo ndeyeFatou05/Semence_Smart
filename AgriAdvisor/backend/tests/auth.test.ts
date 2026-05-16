@@ -1,13 +1,16 @@
-const request = require('supertest');
-const mongoose = require('mongoose');
-const app = require('../app');
-const User = require('../models/User');
+import request from 'supertest';
+import mongoose from 'mongoose';
+import app from '../app';
+import User from '../models/User';
+
+// Vérification de la variable d'environnement
+if (!process.env.MONGO_URI) {
+  console.error("ERROR: MONGO_URI is not defined. Please check your .env file.");
+  process.exit(1);
+}
 
 beforeAll(async () => {
-  await mongoose.connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  });
+  await mongoose.connect(process.env.MONGO_URI);
 });
 
 beforeEach(async () => {
@@ -16,6 +19,7 @@ beforeEach(async () => {
 
 afterAll(async () => {
   await mongoose.connection.close();
+  await mongoose.disconnect();
 });
 
 describe('AUTHENTIFICATION - AgriAdvisor', () => {
@@ -35,7 +39,8 @@ describe('AUTHENTIFICATION - AgriAdvisor', () => {
   });
 
   test('Connexion utilisateur', async () => {
-    await request(app)
+    // Inscription préalable
+    const registerRes = await request(app)
       .post('/api/auth/register')
       .send({
         nom: 'Ndao',
@@ -44,6 +49,9 @@ describe('AUTHENTIFICATION - AgriAdvisor', () => {
         motDePasse: '123456'
       });
 
+    expect(registerRes.statusCode).toBe(201);
+
+    // Tentative de connexion
     const res = await request(app)
       .post('/api/auth/login')
       .send({
@@ -56,6 +64,17 @@ describe('AUTHENTIFICATION - AgriAdvisor', () => {
   });
 
   test('Échec connexion (mauvais mot de passe)', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({
+        email: 'babacar@test.com',
+        motDePasse: 'wrongpass'
+      });
+
+    expect(res.statusCode).toBe(401);
+  });
+
+  test('Échec connexion (utilisateur inexistant)', async () => {
     const res = await request(app)
       .post('/api/auth/login')
       .send({
